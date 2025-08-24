@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>শেষ নিউজ — বিস্তারিত</title>
+  <meta name="description" content="শেষ নিউজ — খবরের বিস্তারিত">
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/img/icon-192.png" />
+  <meta name="theme-color" content="#f31260" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+  <script defer src="./assets/js/config.js"></script>
+  <script defer src="./assets/js/detail.js"></script>
+</head>
+<body class="theme-gradient">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">শেষ <span>নিউজ</span></a>
+      <nav id="cat-nav" class="nav"></nav>
+      <div class="actions"><a class="btn btn-outline" href="./">হোম</a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article id="detail" class="detail" itemscope itemtype="https://schema.org/NewsArticle"></article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>শেষ নিউজ</h3>
+        <p><small>© <span id="year"></span> Shesh News. সর্বস্বত্ব সংরক্ষিত।</small></p>
+      </div>
+      <div>
+        <h4>শেয়ার</h4>
+        <ul class="social">
+          <li><a id="share-fb" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a id="share-x" target="_blank" rel="noopener">X</a></li>
+          <li><a id="share-wa" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+    }
+  </script>
+</body>
+</html>

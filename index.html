@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>শেষ নিউজ — সর্বশেষ খবর</title>
+  <meta name="description" content="শেষ নিউজ — বাংলায় দ্রুততম নিউজ আপডেট, আন্তর্জাতিক মানের ডিজাইনে।">
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/img/icon-192.png" />
+  <meta name="theme-color" content="#f31260" />
+  <meta property="og:title" content="শেষ নিউজ — সর্বশেষ খবর" />
+  <meta property="og:description" content="বাংলায় দ্রুততম নিউজ আপডেট, শ্রেষ্ঠ UI/UX।" />
+  <meta property="og:image" content="./assets/img/og.jpg" />
+  <meta property="og:type" content="website" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="./data/news.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+  <script defer src="./assets/js/config.js"></script>
+  <script defer src="./assets/js/app.js"></script>
+</head>
+<body class="theme-gradient">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="শেষ নিউজ হোম">শেষ <span>নিউজ</span></a>
+      <nav id="cat-nav" class="nav"></nav>
+      <div class="actions">
+        <input id="q" class="search" type="search" placeholder="খবর খুঁজুন…" aria-label="খোঁজ">
+        <button id="refresh" class="btn btn-outline">রিফ্রেশ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div id="filter-info" class="muted"></div>
+    </section>
+    <section id="grid" class="grid" aria-live="polite">
+      <!-- JS রেন্ডার করবে -->
+    </section>
+    <nav class="pager" id="pager"></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>শেষ নিউজ</h3>
+        <p>বাংলাদেশের পূর্ণাঙ্গ বাংলা নিউজপোর্টাল — দ্রুত, নির্ভুল, আকর্ষণীয়।</p>
+        <p><small>© <span id="year"></span> Shesh News. সর্বস্বত্ব সংরক্ষিত।</small></p>
+      </div>
+      <div>
+        <h4>যোগাযোগ</h4>
+        <ul>
+          <li>ঠিকানা: আপনার অফিস/ঠিকানা</li>
+          <li>ইমেইল: contact@example.com</li>
+          <li>ফোন: +8801XXXXXXXXX</li>
+        </ul>
+      </div>
+      <div>
+        <h4>সোশ্যাল</h4>
+        <ul class="social">
+          <li><a href="#" aria-label="Facebook">Facebook</a></li>
+          <li><a href="#" aria-label="X/Twitter">X</a></li>
+          <li><a href="#" aria-label="YouTube">YouTube</a></li>
+          <li><a href="#" aria-label="Instagram">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+    }
+  </script>
+</body>
+</html>
